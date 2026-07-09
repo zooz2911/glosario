@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glosario Tecnológico - Informática y Telecomunicaciones</title>
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts para tipografía premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Vue.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+
+    <style>
+        /* ============================================================
+           CSS COMPLETO - INTERFAZ MODERNA CON ANIMACIONES
+           PALETA: AZUL OSCURO, AZUL CLARO Y NEGRO
+           CON IMAGEN DE FONDO PERSONALIZABLE
+           ============================================================ */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* ===== PALETA DE COLORES ===== */
+            /* Azul Oscuro */
+            --azul-oscuro-1: #0a1628;
+            --azul-oscuro-2: #0f2440;
+            --azul-oscuro-3: #1a365d;
+            --azul-oscuro-4: #1e3a6b;
+            --azul-oscuro-5: #2d4a7a;
+            
+            /* Azul Claro */
+            --azul-claro-1: #4299e1;
+            --azul-claro-2: #63b3ed;
+            --azul-claro-3: #90cdf4;
+            --azul-claro-4: #bee3f8;
+            --azul-claro-5: #ebf8ff;
+            
+            /* Negro y Grises */
+            --negro: #0a0a0a;
+            --negro-suave: #1a1a1a;
+            --gris-oscuro: #2d3748;
+            --gris-medio: #4a5568;
+            --gris-claro: #718096;
+            --gris-muy-claro: #a0aec0;
+            
+            /* Combinaciones */
+            --primary: var(--azul-oscuro-3);
+            --primary-dark: var(--azul-oscuro-2);
+            --primary-light: var(--azul-claro-1);
+            --primary-lighter: var(--azul-claro-2);
+            --secondary: var(--azul-oscuro-4);
+            --accent: var(--azul-claro-1);
+            
+            /* Gradientes */
+            --gradient-primary: linear-gradient(135deg, var(--azul-oscuro-1) 0%, var(--azul-oscuro-3) 50%, var(--azul-claro-1) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--azul-oscuro-2) 0%, var(--azul-claro-1) 100%);
+            --gradient-card: linear-gradient(135deg, var(--azul-oscuro-3) 0%, var(--azul-claro-1) 100%);
+            --gradient-hover: linear-gradient(135deg, var(--azul-oscuro-1) 0%, var(--azul-oscuro-4) 100%);
+            
+            /* Sombras */
+            --shadow-sm: 0 4px 6px rgba(15, 36, 64, 0.07);
+            --shadow-md: 0 10px 30px rgba(15, 36, 64, 0.12);
+            --shadow-lg: 0 20px 60px rgba(15, 36, 64, 0.18);
+            --shadow-xl: 0 30px 80px rgba(15, 36, 64, 0.25);
+            
+            /* Bordes y Radios */
+            --radius: 20px;
+            --radius-sm: 12px;
+            --radius-xs: 8px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Fondos y Textos */
+            --bg: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-primary: var(--negro);
+            --text-secondary: var(--gris-oscuro);
+            --text-light: var(--gris-medio);
+            --border-light: #e2e8f0;
+        }
+
+        /* ============================================================
+           FONDO CON IMAGEN PERSONALIZABLE
+           ============================================================ */
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: var(--azul-oscuro-1);
+            position: relative;
+        }
+
+        /* 
+        ============================================================
+        🔥 INSTRUCCIONES PARA AGREGAR TU IMAGEN DE FONDO:
+        ============================================================
+        1. Guarda tu imagen en la misma carpeta que este archivo HTML
+        2. Cambia el nombre "mi-fondo.jpg" por el nombre de tu imagen
+        3. Si tu imagen está en otra carpeta, usa la ruta completa
+           Ejemplo: "imagenes/fondo-tecnologia.jpg"
+        ============================================================
+        */
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            /* ⬇️ CAMBIA "mi-fondo.jpg" POR EL NOMBRE DE TU IMAGEN ⬇️ */
+            background-image: url('./fondo.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            filter: blur(3px) brightness(0.35);
+            transform: scale(1.05);
+        }
+
+        /* ===== OVERLAY PARA LEGIBILIDAD ===== */
+        .overlay-fondo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: linear-gradient(180deg, 
+                rgba(10, 22, 40, 0.92) 0%,
+                rgba(15, 36, 64, 0.88) 30%,
+                rgba(26, 54, 93, 0.85) 60%,
+                rgba(10, 22, 40, 0.92) 100%
+            );
+            pointer-events: none;
+        }
+
+        /* ============================================================
+           CONTENIDO PRINCIPAL (encima del overlay)
+           ============================================================ */
+
+        .app-wrapper {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+        }
+
+        /* ============================================================
+           ANIMACIONES GLOBALES
+           ============================================================ */
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(26, 54, 93, 0.2); }
+            50% { box-shadow: 0 0 40px rgba(26, 54, 93, 0.4); }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ============================================================
+           NAVBAR
+           ============================================================ */
+
+        .navbar {
+            background: rgba(10, 22, 40, 0.85);
+            padding: 0.8rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(15px);
+            animation: slideDown 0.6s ease-out;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .navbar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-brand i {
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+
+        .nav-brand span {
+            text-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            background: linear-gradient(to right, #ffffff, var(--azul-claro-4));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-stats {
+            color: rgba(255,255,255,0.95);
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1.4rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-stats:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        .nav-stats i {
+            font-size: 1.1rem;
+        }
+
+        /* ============================================================
+           HERO
+           ============================================================ */
+
+        .hero {
+            background: rgba(10, 22, 40, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 3rem 2.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: rotateSlow 20s linear infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: rotateSlow 25s linear infinite reverse;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* ===== LOGO DE LA UNIVERSIDAD ===== */
+        .hero-logo {
+            flex-shrink: 0;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 4px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .hero-logo:hover {
+            transform: scale(1.05) rotate(3deg);
+            border-color: rgba(255,255,255,0.4);
+            box-shadow: 0 12px 48px rgba(0,0,0,0.4);
+        }
+
+        .hero-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-logo .logo-placeholder {
+            font-size: 3.5rem;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            line-height: 1.2;
+            font-weight: 700;
+            padding: 0.5rem;
+        }
+
+        .hero-logo .logo-placeholder i {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 0.3rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .hero-logo .logo-placeholder small {
+            font-size: 0.6rem;
+            display: block;
+            opacity: 0.7;
+            font-weight: 300;
+        }
+
+        .hero-info {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            letter-spacing: -1px;
+            color: #ffffff;
+        }
+
+        .hero h1 i {
+            margin-right: 0.75rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero .info-universidad {
+            background: rgba(255,255,255,0.06);
+            padding: 1.2rem 1.8rem;
+            border-radius: var(--radius-sm);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .hero .info-universidad .universidad {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.3rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero .info-universidad .seccion {
+            font-size: 0.95rem;
+            color: var(--azul-claro-3);
+            font-weight: 400;
+            margin-bottom: 0.3rem;
+        }
+
+        .hero .info-universidad .estudiante {
+            font-size: 0.9rem;
+            color: var(--azul-claro-4);
+            font-weight: 300;
+        }
+
+        .hero .info-universidad .estudiante strong {
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .hero-badge {
+            background: rgba(255,255,255,0.08);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: var(--transition);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--azul-claro-4);
+        }
+
+        .hero-badge:hover {
+            background: rgba(255,255,255,0.18);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .hero-badge i {
+            font-size: 1rem;
+            color: var(--azul-claro-3);
+        }
+
+        /* ============================================================
+           SECCIÓN DE FILTROS - MENÚ DESPLEGABLE
+           ============================================================ */
+
+        .filters-section {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(15px);
+            border-radius: var(--radius);
+            padding: 1.8rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+            animation: fadeInUp 0.9s ease-out;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .filters-section:hover {
+            box-shadow: 0 12px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--bg);
+            border-radius: 50px;
+            padding: 0 1.8rem;
+            margin-bottom: 1.2rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--azul-claro-1);
+            background: white;
+            box-shadow: 0 0 0 6px rgba(66, 153, 225, 0.08);
+        }
+
+        .search-box i {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .search-box:focus-within i {
+            color: var(--azul-claro-1);
+        }
+
+        .search-box input {
+            border: none;
+            padding: 0.9rem 1.2rem;
+            font-size: 1.05rem;
+            width: 100%;
+            background: transparent;
+            outline: none;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-weight: 500;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        /* ===== MENÚ DESPLEGABLE ===== */
+        .filter-select-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-select-container .filter-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-select {
+            padding: 0.6rem 2.5rem 0.6rem 1.2rem;
+            border: 2px solid var(--border-light);
+            border-radius: 50px;
+            background: var(--bg);
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: var(--transition);
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234a5568' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1.2rem center;
+            background-size: 12px;
+            min-width: 120px;
+        }
+
+        .filter-select:hover {
+            border-color: var(--azul-claro-1);
+            color: var(--azul-oscuro-3);
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--azul-claro-1);
+            box-shadow: 0 0 0 4px rgba(66, 153, 225, 0.12);
+        }
+
+        .filter-select option {
+            padding: 0.5rem;
+            font-weight: 500;
+        }
+
+        .result-count {
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .result-count strong {
+            color: var(--text-secondary);
+        }
+
+        /* ============================================================
+           GRID DE TÉRMINOS
+           ============================================================ */
+
+        .glosario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 2rem;
+        }
+
+        /* ============================================================
+           ENCABEZADO DE LETRA (SECCIÓN)
+           ============================================================ */
+
+        .letra-section {
+            grid-column: 1 / -1;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .letra-section:first-of-type {
+            margin-top: 0;
+        }
+
+        .letra-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(10, 22, 40, 0.75);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-sm);
+            color: white;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.5s ease-out;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .letra-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .letra-header .letra-grande {
+            font-size: 2.8rem;
+            font-weight: 900;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            z-index: 1;
+            line-height: 1;
+        }
+
+        .letra-header .letra-info {
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .letra-header .letra-info .cantidad {
+            font-size: 0.75rem;
+            opacity: 0.85;
+            font-weight: 300;
+        }
+
+        .letra-header .letra-info .cantidad strong {
+            font-weight: 600;
+        }
+
+        .letra-header .linea-decorativa {
+            flex: 1;
+            height: 2px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 2px;
+            z-index: 1;
+        }
+
+        .letra-header .icono-letra {
+            font-size: 1.5rem;
+            opacity: 0.5;
+            z-index: 1;
+        }
+
+        /* ============================================================
+           TARJETA DE TÉRMINO (DISEÑO PREMIUM)
+           ============================================================ */
+
+        .termino-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+            display: flex;
+            flex-direction: column;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .termino-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .termino-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(26, 54, 93, 0.03) 0%, transparent 70%);
+            border-radius: 50%;
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .termino-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            border-color: rgba(99, 102, 241, 0.15);
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        .termino-card:hover::before {
+            opacity: 1;
+        }
+
+        .termino-card:hover::after {
+            transform: scale(2);
+        }
+
+        .termino-card .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            gap: 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .termino-card .termino-titulo {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.3;
+            flex: 1;
+            letter-spacing: -0.3px;
+        }
+
+        .termino-card .termino-titulo .icono-termino {
+            margin-right: 0.5rem;
+            color: var(--azul-claro-1);
+        }
+
+        .termino-card .categoria-badge {
+            background: linear-gradient(135deg, var(--azul-claro-5), var(--azul-claro-4));
+            color: var(--azul-oscuro-3);
+            padding: 0.3rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            border: 1px solid rgba(26, 54, 93, 0.08);
+        }
+
+        /* ===== SECCIÓN "QUÉ ES" ===== */
+        .termino-card .seccion-que-es {
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .termino-card .seccion-que-es .etiqueta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--azul-oscuro-3);
+            background: var(--azul-claro-5);
+            padding: 0.2rem 0.8rem;
+            border-radius: 12px;
+            margin-bottom: 0.4rem;
+        }
+
+        .termino-card .seccion-que-es .etiqueta i {
+            font-size: 0.65rem;
+            color: var(--azul-claro-1);
+        }
+
+        .termino-card .termino-descripcion {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 0.95rem;
+            position: relative;
+            padding-left: 1rem;
+            border-left: 3px solid var(--azul-claro-1);
+        }
+
+        /* ===== SECCIÓN "FUNCIÓN" ===== */
+        .termino-card .seccion-funcion {
+            background: linear-gradient(135deg, #f7fafc, var(--azul-claro-5));
+            padding: 1rem 1.2rem;
+            border-radius: var(--radius-sm);
+            margin: 0.5rem 0 1rem;
+            border-left: 4px solid var(--azul-oscuro-3);
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .termino-card:hover .seccion-funcion {
+            background: linear-gradient(135deg, var(--azul-claro-5), var(--azul-claro-4));
+        }
+
+        .termino-card .seccion-funcion .etiqueta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--azul-oscuro-3);
+            margin-bottom: 0.3rem;
+        }
+
+        .termino-card .seccion-funcion .etiqueta i {
+            font-size: 0.7rem;
+            color: var(--azul-claro-1);
+        }
+
+        .termino-card .termino-funcion-texto {
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.7;
+            font-size: 0.92rem;
+        }
+
+        /* ===== FOOTER DE TARJETA - ELIMINADO COMPLETAMENTE ===== */
+        /* Ya no hay footer, solo termina con la función */
+
+        .termino-card .letra-indicador {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.95rem;
+            opacity: 0.06;
+            transition: var(--transition);
+            z-index: 2;
+        }
+
+        .termino-card:hover .letra-indicador {
+            opacity: 1;
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 4px 20px rgba(15, 36, 64, 0.3);
+        }
+
+        /* ============================================================
+           ESTADO VACÍO
+           ============================================================ */
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 5rem 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            animation: fadeInUp 0.6s ease-out;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .empty-state i {
+            font-size: 5rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .empty-state h3 {
+            color: var(--text-primary);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+
+        .footer {
+            background: rgba(10, 22, 40, 0.85);
+            backdrop-filter: blur(15px);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 2rem;
+            margin-top: 3rem;
+            border-radius: var(--radius) var(--radius) 0 0;
+            position: relative;
+            overflow: hidden;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .footer p {
+            opacity: 0.9;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+            font-size: 1rem;
+            color: var(--azul-claro-4);
+        }
+
+        .footer i {
+            margin: 0 0.3rem;
+        }
+
+        .footer .corazon {
+            color: #ff6b6b;
+            animation: pulse-glow 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+
+        @media (max-width: 1024px) {
+            .glosario-grid {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .hero-logo {
+                width: 110px;
+                height: 110px;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+                text-align: center;
+            }
+
+            .hero-logo {
+                width: 120px;
+                height: 120px;
+            }
+
+            .hero .info-universidad {
+                text-align: center;
+            }
+
+            .hero .info-universidad .universidad {
+                font-size: 1.1rem;
+            }
+
+            .hero .info-universidad .seccion {
+                font-size: 0.9rem;
+            }
+
+            .hero .info-universidad .estudiante {
+                font-size: 0.85rem;
+            }
+
+            .glosario-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .filters-section {
+                padding: 1.2rem 1.2rem;
+            }
+
+            .search-box {
+                padding: 0 1.2rem;
+            }
+
+            .search-box input {
+                font-size: 0.95rem;
+                padding: 0.7rem 0.8rem;
+            }
+
+            .filter-select-container {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.5rem;
+            }
+
+            .filter-select {
+                width: 100%;
+                padding: 0.7rem 2.5rem 0.7rem 1.2rem;
+            }
+
+            .navbar {
+                padding: 0.6rem 1rem;
+            }
+
+            .nav-brand {
+                font-size: 1.3rem;
+            }
+
+            .nav-stats {
+                font-size: 0.75rem;
+                padding: 0.3rem 0.8rem;
+            }
+
+            .termino-card {
+                padding: 1.5rem;
+            }
+
+            .termino-card .termino-titulo {
+                font-size: 1.2rem;
+            }
+
+            .hero {
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-badges {
+                gap: 0.5rem;
+                justify-content: center;
+            }
+
+            .hero-badge {
+                font-size: 0.75rem;
+                padding: 0.3rem 0.8rem;
+            }
+
+            .termino-card .letra-indicador {
+                width: 28px;
+                height: 28px;
+                font-size: 0.8rem;
+                top: 0.8rem;
+                right: 0.8rem;
+            }
+
+            .termino-card .seccion-que-es .termino-descripcion {
+                padding-left: 0.7rem;
+                font-size: 0.9rem;
+            }
+
+            .termino-card .seccion-funcion {
+                padding: 0.8rem 1rem;
+            }
+
+            .termino-card .termino-funcion-texto {
+                font-size: 0.85rem;
+            }
+
+            .letra-header .letra-grande {
+                font-size: 2.2rem;
+            }
+
+            .letra-header .letra-info .cantidad {
+                font-size: 0.65rem;
+            }
+
+            .letra-header {
+                padding: 0.6rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .hero-logo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .hero-logo .logo-placeholder {
+                font-size: 2.5rem;
+            }
+
+            .hero-logo .logo-placeholder i {
+                font-size: 2.2rem;
+            }
+
+            .hero .info-universidad {
+                padding: 1rem 1.2rem;
+            }
+
+            .hero .info-universidad .universidad {
+                font-size: 0.95rem;
+            }
+
+            .hero .info-universidad .seccion {
+                font-size: 0.8rem;
+            }
+
+            .hero .info-universidad .estudiante {
+                font-size: 0.75rem;
+            }
+
+            .termino-card {
+                padding: 1.2rem;
+            }
+
+            .container {
+                padding: 0.8rem;
+            }
+
+            .termino-card .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .termino-card .categoria-badge {
+                font-size: 0.65rem;
+                padding: 0.2rem 0.7rem;
+            }
+
+            .nav-stats span:last-child {
+                display: none;
+            }
+
+            .letra-header .letra-grande {
+                font-size: 1.8rem;
+            }
+
+            .letra-header .icono-letra {
+                display: none;
+            }
+
+            .filter-select {
+                font-size: 0.85rem;
+                padding: 0.6rem 2rem 0.6rem 1rem;
+                min-width: 100%;
+            }
+        }
+
+        /* ============================================================
+           ELEMENTOS ADICIONALES
+           ============================================================ */
+
+        /* Scroll suave para las tarjetas */
+        .termino-card {
+            scroll-margin-top: 100px;
+        }
+
+        /* Efecto de brillo en hover */
+        .termino-card .brillo {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 60%);
+            pointer-events: none;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .termino-card:hover .brillo {
+            opacity: 1;
+        }
+
+        /* Badge de "Nuevo" o "Tendencia" */
+        .termino-card .trend-badge {
+            position: absolute;
+            top: 1rem;
+            right: 3.5rem;
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 0.15rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: var(--transition);
+            z-index: 3;
+        }
+
+        .termino-card:hover .trend-badge {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Selección de texto */
+        ::selection {
+            background: var(--azul-oscuro-3);
+            color: white;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(10, 22, 40, 0.3);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-primary);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gradient-secondary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== OVERLAY DE FONDO ===== -->
+    <div class="overlay-fondo"></div>
+
+    <!-- ============================================================
+    CONTENIDO PRINCIPAL
+    ============================================================ -->
+    <div class="app-wrapper">
+        <div id="app" class="container" style="max-width:1400px;margin:0 auto;padding:2rem 1.5rem;">
+
+            <!-- ===== HERO ===== -->
+            <div class="hero">
+                <div class="hero-content">
+                    
+                    <!-- ===== LOGO DE LA UNIVERSIDAD ===== -->
+                    <div class="hero-logo">
+                        <!-- === Tu imagen (CAMBIA "images.jpeg" POR EL NOMBRE DE TU LOGO) === -->
+                        <img src="images.jpeg" alt="Logo UNETI">
+                    </div>
+
+                    <div class="hero-info">
+                        <h1>
+                            <i class="fas fa-book-open"></i>
+                            Glosario Tecnológico
+                        </h1>
+                        
+                        <div class="info-universidad">
+                            <div class="universidad">
+                                <i class="fas fa-university" style="margin-right:0.5rem;"></i>
+                                Universidad Nacional Experimental de las Telecomunicaciones e Informática
+                            </div>
+                            <div class="seccion">
+                                <i class="fas fa-users" style="margin-right:0.5rem;"></i>
+                                Sección 4
+                            </div>
+                            <div class="estudiante">
+                                <i class="fas fa-user-graduate" style="margin-right:0.5rem;"></i>
+                                <strong>Oscar Y. Zambrano A</strong> &nbsp;|&nbsp; C.I: 31269474
+                            </div>
+                             <div class="estudiante">
+                            <strong>Profesor: José Rafael Flores</strong>
+                        </div>
+                        </div>
+
+                        <div class="hero-badges">
+                            <span class="hero-badge"><i class="fas fa-microchip"></i> Hardware</span>
+                            <span class="hero-badge"><i class="fas fa-code"></i> Software</span>
+                            <span class="hero-badge"><i class="fas fa-satellite"></i> Telecomunicaciones</span>
+                            <span class="hero-badge"><i class="fas fa-robot"></i> IA</span>
+                            <span class="hero-badge"><i class="fas fa-cloud"></i> Cloud</span>
+                            <span class="hero-badge"><i class="fas fa-shield-alt"></i> Seguridad</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== FILTROS Y BÚSQUEDA ===== -->
+            <div class="filters-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input 
+                        type="text" 
+                        v-model="busqueda" 
+                        placeholder="🔍 Buscar término, categoría o tecnología..."
+                        @input="actualizarBusqueda"
+                        ref="searchInput"
+                    >
+                </div>
+
+                <!-- ===== MENÚ DESPLEGABLE POR LETRA ===== -->
+                <div class="filter-select-container">
+                    <span class="filter-label">
+                        <i class="fas fa-sort-alpha-down"></i> Filtrar por letra:
+                    </span>
+                    <select class="filter-select" v-model="letraActiva" @change="cambiarLetra">
+                        <option value="todas">📚 Todas las letras</option>
+                        <option v-for="letra in letras" :key="letra" :value="letra">
+                            📖 Letra {{ letra }}
+                        </option>
+                    </select>
+                </div>
+                
+                <!-- Contador de resultados -->
+                <div class="result-count">
+                    <i class="fas fa-list"></i> 
+                    <span v-if="terminosAgrupados.length > 0">
+                        Mostrando <strong>{{ totalTerminosMostrados }}</strong> términos
+                        <span v-if="letraActiva !== 'todas'" style="opacity:0.6;">
+                            (Filtrado por letra: <strong>{{ letraActiva }}</strong>)
+                        </span>
+                        <span v-if="busqueda.trim() !== ''" style="opacity:0.6;">
+                            (Búsqueda: "<strong>{{ busqueda }}</strong>")
+                        </span>
+                    </span>
+                    <span v-else>
+                        No se encontraron resultados
+                    </span>
+                </div>
+            </div>
+
+            <!-- ===== GRID DE TÉRMINOS AGRUPADOS POR LETRA ===== -->
+            <div class="glosario-grid" v-if="terminosAgrupados.length > 0">
+                <template v-for="(grupo, idx) in terminosAgrupados" :key="idx">
+                    <!-- Encabezado de la letra -->
+                    <div class="letra-section">
+                        <div class="letra-header">
+                            <span class="letra-grande">{{ grupo.letra }}</span>
+                            <div class="letra-info">
+                                <span style="font-weight:600;font-size:1.1rem;">Letra {{ grupo.letra }}</span>
+                                <span class="cantidad"><strong>{{ grupo.terminos.length }}</strong> términos</span>
+                            </div>
+                            <div class="linea-decorativa"></div>
+                            <i class="fas fa-book-open icono-letra"></i>
+                        </div>
+                    </div>
+
+                    <!-- Tarjetas de esta letra -->
+                    <div 
+                        v-for="(termino, index) in grupo.terminos" 
+                        :key="index"
+                        class="termino-card"
+                        :style="{ animationDelay: (index * 0.04) + 's' }"
+                    >
+                        <span class="letra-indicador">{{ termino.letra }}</span>
+                        <span class="brillo"></span>
+                        
+                        <div class="card-header">
+                            <h3 class="termino-titulo">
+                                <i class="fas fa-terminal icono-termino"></i>
+                                {{ termino.termino }}
+                            </h3>
+                            <span class="categoria-badge">{{ termino.categoria }}</span>
+                        </div>
+
+                        <!-- ===== SECCIÓN "QUÉ ES" ===== -->
+                        <div class="seccion-que-es">
+                            <span class="etiqueta">
+                                <i class="fas fa-info-circle"></i> ¿Qué es?
+                            </span>
+                            <p class="termino-descripcion">{{ termino.descripcion }}</p>
+                        </div>
+
+                        <!-- ===== SECCIÓN "FUNCIÓN" ===== -->
+                        <div class="seccion-funcion">
+                            <span class="etiqueta">
+                                <i class="fas fa-cogs"></i> Función
+                            </span>
+                            <p class="termino-funcion-texto">{{ termino.funcion }}</p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- ===== ESTADO VACÍO ===== -->
+            <div class="empty-state" v-else>
+                <i class="fas fa-search"></i>
+                <h3>No se encontraron términos</h3>
+                <p>Intenta con otra búsqueda o selecciona otra letra</p>
+            </div>
+
+            <!-- ===== FOOTER ===== -->
+            <footer class="footer">
+                <p>
+                    <i class="fas fa-code"></i> Glosario de Informática y Telecomunicaciones 
+                    <span class="corazon"><i class="fas fa-heart"></i></span>
+                    <span style="opacity:0.6;">|</span> 
+                    <span style="opacity:0.7;">Universidad Nacional Experimental de las Telecomunicaciones e Informática</span>
+                </p>
+            </footer>
+
+        </div>
+
+    </div>
+
+    <!-- ============================================================
+    JAVASCRIPT - VUE.JS APLICACIÓN
+    ============================================================ -->
+    <script>
+        // ============================================================
+        // DATOS DEL GLOSARIO - 100+ TÉRMINOS
+        // ============================================================
+
+        const terminosData = [
+            // ===== LETRA A =====
+            {
+                termino: 'Inteligencia Artificial (IA)',
+                letra: 'A',
+                categoria: 'Software',
+                tecnologia: 'Machine Learning',
+                descripcion: 'La Inteligencia Artificial es una rama de la informática que se enfoca en crear sistemas capaces de realizar tareas que normalmente requieren inteligencia humana. Estos sistemas utilizan algoritmos avanzados para procesar información, aprender de datos y tomar decisiones autónomas.',
+                funcion: 'Automatizar procesos cognitivos, analizar grandes volúmenes de datos, reconocer patrones complejos y mejorar la toma de decisiones en diversos campos como la medicina, la industria y los servicios digitales.'
+            },
+            {
+                termino: 'Automatización Robótica de Procesos (RPA)',
+                letra: 'A',
+                categoria: 'Software',
+                tecnologia: 'Automatización',
+                descripcion: 'La RPA es una tecnología que utiliza "robots de software" o "bots" para imitar las acciones humanas dentro de sistemas digitales. Estos bots pueden interactuar con aplicaciones, manipular datos, y realizar tareas repetitivas sin intervención humana.',
+                funcion: 'Automatizar tareas administrativas y operativas repetitivas, reduciendo errores humanos, aumentando la eficiencia y liberando a los empleados para trabajos de mayor valor estratégico.'
+            },
+            {
+                termino: 'Almacenamiento en la Nube',
+                letra: 'A',
+                categoria: 'Hardware',
+                tecnologia: 'Cloud Computing',
+                descripcion: 'El almacenamiento en la nube es un modelo de servicios donde los datos se almacenan en servidores remotos mantenidos por proveedores externos, accesibles a través de internet. Elimina la necesidad de infraestructura física local y ofrece escalabilidad bajo demanda.',
+                funcion: 'Proporcionar almacenamiento de datos seguro, escalable y accesible desde cualquier ubicación con conexión a internet, facilitando la colaboración y el respaldo automático de información.'
+            },
+            {
+                termino: 'Arquitectura de Microservicios',
+                letra: 'A',
+                categoria: 'Software',
+                tecnologia: 'Desarrollo',
+                descripcion: 'Los microservicios son un enfoque arquitectónico donde una aplicación se construye como un conjunto de servicios pequeños, independientes y desplegables por separado. Cada servicio se enfoca en una función específica y se comunica mediante APIs ligeras.',
+                funcion: 'Facilitar el desarrollo ágil, escalabilidad independiente, mantenimiento simplificado y tolerancia a fallos en aplicaciones complejas, permitiendo equipos especializados en cada servicio.'
+            },
+            {
+                termino: 'API Gateway',
+                letra: 'A',
+                categoria: 'Software',
+                tecnologia: 'Arquitectura',
+                descripcion: 'Un API Gateway es un servidor que actúa como punto único de entrada para todas las solicitudes de clientes en una arquitectura de microservicios. Gestiona el enrutamiento, autenticación, limitación de peticiones y otras funciones de control.',
+                funcion: 'Centralizar y simplificar la comunicación entre clientes y microservicios, manejando autenticación, balanceo de carga y monitoreo para mejorar la seguridad y el rendimiento.'
+            },
+            {
+                termino: 'Ancho de Banda',
+                letra: 'A',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'El ancho de banda es la capacidad máxima de transmisión de datos en una red, medida en bits por segundo (bps). Representa la cantidad de información que puede fluir a través de una conexión en un período determinado.',
+                funcion: 'Determinar la velocidad y capacidad de transmisión de datos en redes, influyendo directamente en la experiencia del usuario en aplicaciones como streaming, videojuegos y descargas.'
+            },
+
+            // ===== LETRA B =====
+            {
+                termino: 'Blockchain',
+                letra: 'B',
+                categoria: 'Software',
+                tecnologia: 'Criptografía',
+                descripcion: 'Blockchain es una base de datos distribuida y descentralizada que mantiene un registro cronológico e inmutable de transacciones. Cada bloque contiene información y está enlazado criptográficamente al anterior, creando una cadena segura y transparente.',
+                funcion: 'Garantizar la integridad, transparencia y seguridad en transacciones digitales sin necesidad de intermediarios, siendo la base de criptomonedas, contratos inteligentes y trazabilidad de productos.'
+            },
+            {
+                termino: 'Big Data',
+                letra: 'B',
+                categoria: 'Software',
+                tecnologia: 'Análisis de Datos',
+                descripcion: 'Big Data se refiere a conjuntos de datos tan grandes y complejos que requieren herramientas y tecnologías especializadas para su procesamiento. Se caracteriza por las "3V": Volumen, Velocidad y Variedad de datos.',
+                funcion: 'Procesar, analizar y extraer valor de grandes volúmenes de datos para identificar patrones, tendencias y conocimientos que permitan tomar decisiones estratégicas y predictivas.'
+            },
+            {
+                termino: 'Banda Ancha',
+                letra: 'B',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'La banda ancha es una conexión a internet de alta velocidad que utiliza múltiples canales de frecuencia para transmitir datos. Ofrece velocidades superiores a las conexiones dial-up tradicionales.',
+                funcion: 'Proporcionar acceso a internet rápido y estable, permitiendo la transmisión simultánea de datos, voz y video con alta calidad para hogares y empresas.'
+            },
+            {
+                termino: 'Backend',
+                letra: 'B',
+                categoria: 'Software',
+                tecnologia: 'Desarrollo Web',
+                descripcion: 'El backend es la parte de una aplicación que se ejecuta en el servidor y es invisible para el usuario. Maneja la lógica de negocio, bases de datos, autenticación y la comunicación con otros servicios.',
+                funcion: 'Gestionar los procesos internos, almacenar y recuperar datos, asegurar la integridad de la información y proporcionar APIs para que el frontend pueda interactuar con la aplicación.'
+            },
+            {
+                termino: 'BYOD (Bring Your Own Device)',
+                letra: 'B',
+                categoria: 'Hardware',
+                tecnologia: 'Seguridad',
+                descripcion: 'BYOD es una política empresarial que permite a los empleados utilizar sus dispositivos personales (smartphones, tablets, laptops) para fines laborales. Esta práctica requiere un equilibrio entre flexibilidad y seguridad.',
+                funcion: 'Aumentar la productividad y satisfacción de los empleados al trabajar con dispositivos familiares, reduciendo costos de hardware para la empresa, pero requiriendo estrictas políticas de seguridad.'
+            },
+
+            // ===== LETRA C =====
+            {
+                termino: 'Computación Cuántica',
+                letra: 'C',
+                categoria: 'Hardware',
+                tecnologia: 'Física Cuántica',
+                descripcion: 'La computación cuántica utiliza los principios de la mecánica cuántica para procesar información. A diferencia de los bits tradicionales (0 o 1), usa qubits que pueden existir en múltiples estados simultáneamente (superposición).',
+                funcion: 'Resolver problemas computacionales exponencialmente más complejos que las computadoras clásicas, como la simulación de moléculas, optimización de sistemas complejos y criptografía avanzada.'
+            },
+            {
+                termino: 'Ciberseguridad',
+                letra: 'C',
+                categoria: 'Software',
+                tecnologia: 'Seguridad',
+                descripcion: 'La ciberseguridad es el conjunto de prácticas, tecnologías y procesos diseñados para proteger sistemas informáticos, redes, programas y datos de ataques digitales, daños o accesos no autorizados.',
+                funcion: 'Prevenir, detectar y responder a amenazas cibernéticas, protegiendo la integridad, confidencialidad y disponibilidad de la información en entornos digitales.'
+            },
+            {
+                termino: 'Cloud Native',
+                letra: 'C',
+                categoria: 'Software',
+                tecnologia: 'Cloud Computing',
+                descripcion: 'Cloud Native es un enfoque de desarrollo que aprovecha al máximo las ventajas del cloud computing. Las aplicaciones se diseñan desde el inicio para ejecutarse en la nube, usando contenedores, microservicios y orquestación.',
+                funcion: 'Crear aplicaciones altamente escalables, resilientes y fáciles de gestionar que puedan aprovechar la elasticidad y los servicios gestionados de la nube para optimizar el rendimiento y los costos.'
+            },
+            {
+                termino: 'Contenedores',
+                letra: 'C',
+                categoria: 'Software',
+                tecnologia: 'Virtualización',
+                descripcion: 'Los contenedores son una tecnología de virtualización ligera que empaqueta una aplicación y todas sus dependencias en un entorno aislado. A diferencia de las máquinas virtuales, comparten el kernel del sistema operativo host.',
+                funcion: 'Facilitar el despliegue, escalado y gestión de aplicaciones en diferentes entornos, asegurando consistencia y portabilidad desde desarrollo hasta producción.'
+            },
+            {
+                termino: 'CDN (Content Delivery Network)',
+                letra: 'C',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'Una CDN es una red distribuida de servidores geográficamente dispersos que entregan contenido web a los usuarios basándose en su ubicación. Almacena copias en caché de contenido estático para acelerar su entrega.',
+                funcion: 'Reducir la latencia y mejorar la velocidad de carga de sitios web y aplicaciones, distribuyendo el contenido desde los servidores más cercanos al usuario y reduciendo la carga en el servidor origen.'
+            },
+
+            // ===== LETRA D =====
+            {
+                termino: 'DevOps',
+                letra: 'D',
+                categoria: 'Software',
+                tecnologia: 'Metodología',
+                descripcion: 'DevOps es un conjunto de prácticas culturales y técnicas que combina el desarrollo de software (Dev) con las operaciones de TI (Ops). Busca acortar el ciclo de desarrollo y entregar software de alta calidad de manera continua.',
+                funcion: 'Mejorar la colaboración entre equipos de desarrollo y operaciones, automatizar procesos de integración y entrega continua, y aumentar la velocidad y confiabilidad del despliegue de software.'
+            },
+            {
+                termino: 'Deep Learning',
+                letra: 'D',
+                categoria: 'Software',
+                tecnologia: 'IA',
+                descripcion: 'El Deep Learning es un subconjunto del machine learning que utiliza redes neuronales artificiales con múltiples capas (profundas). Estas redes aprenden representaciones jerárquicas de los datos de manera automática.',
+                funcion: 'Realizar tareas complejas como reconocimiento de imágenes y voz, procesamiento de lenguaje natural y análisis de datos, con una precisión que supera a los métodos tradicionales.'
+            },
+            {
+                termino: 'DNS (Sistema de Nombres de Dominio)',
+                letra: 'D',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'El DNS es el sistema que traduce nombres de dominio legibles por humanos (como google.com) a direcciones IP numéricas que las computadoras usan para comunicarse. Funciona como una "guía telefónica" de internet.',
+                funcion: 'Permitir la navegación web usando nombres fáciles de recordar, gestionando la resolución de nombres y distribuido a través de una jerarquía global de servidores.'
+            },
+            {
+                termino: 'Data Science',
+                letra: 'D',
+                categoria: 'Software',
+                tecnologia: 'Análisis de Datos',
+                descripcion: 'La ciencia de datos es un campo interdisciplinario que combina estadística, programación y conocimiento del dominio para extraer información y conocimiento de datos estructurados y no estructurados.',
+                funcion: 'Analizar grandes conjuntos de datos para descubrir patrones ocultos, generar conocimientos accionables y apoyar la toma de decisiones basada en evidencia en organizaciones.'
+            },
+
+            // ===== LETRA E =====
+            {
+                termino: 'Edge Computing',
+                letra: 'E',
+                categoria: 'Hardware',
+                tecnologia: 'Computación Distribuida',
+                descripcion: 'Edge Computing es un modelo de computación distribuida donde el procesamiento de datos se realiza cerca de la fuente de generación (el "borde" de la red) en lugar de enviarlos a centros de datos centralizados.',
+                funcion: 'Reducir la latencia, optimizar el ancho de banda y mejorar la eficiencia en aplicaciones IoT y tiempo real, procesando datos localmente para respuestas más rápidas.'
+            },
+            {
+                termino: 'eSIM',
+                letra: 'E',
+                categoria: 'Hardware',
+                tecnologia: 'Telecomunicaciones',
+                descripcion: 'La eSIM (SIM integrada) es una tarjeta SIM programable incorporada directamente en el dispositivo. Permite cambiar de operador de telefonía móvil sin necesidad de cambiar físicamente la tarjeta SIM.',
+                funcion: 'Simplificar la conectividad móvil para dispositivos IoT, wearables y smartphones, permitiendo la activación remota de servicios y facilitando el cambio entre operadores.'
+            },
+            {
+                termino: 'ERP (Planificación de Recursos Empresariales)',
+                letra: 'E',
+                categoria: 'Software',
+                tecnologia: 'Gestión Empresarial',
+                descripcion: 'Un ERP es un sistema de software que integra y gestiona los procesos operativos y de gestión de una empresa en una única plataforma. Cubre áreas como finanzas, recursos humanos, compras, ventas e inventario.',
+                funcion: 'Centralizar y automatizar los flujos de trabajo empresariales, proporcionando una visión unificada de las operaciones y mejorando la eficiencia, la colaboración y la toma de decisiones.'
+            },
+            {
+                termino: 'Ethernet',
+                letra: 'E',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'Ethernet es una familia de tecnologías para redes de área local (LAN). Define los estándares para la conexión de dispositivos en una red local, utilizando cableado y protocolos de comunicación.',
+                funcion: 'Conectar dispositivos en redes locales con alta velocidad y confiabilidad, siendo la tecnología predominante para redes empresariales y domésticas.'
+            },
+
+            // ===== LETRA F =====
+            {
+                termino: 'Fibra Óptica',
+                letra: 'F',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'La fibra óptica es un medio de transmisión de datos que utiliza pulsos de luz a través de filamentos de vidrio o plástico. Ofrece velocidades de transmisión extremadamente altas y baja atenuación.',
+                funcion: 'Proporcionar conexiones de internet y telecomunicaciones de ultra alta velocidad, con gran capacidad de transmisión y menor interferencia que los cables de cobre tradicionales.'
+            },
+            {
+                termino: 'Firewall',
+                letra: 'F',
+                categoria: 'Software',
+                tecnologia: 'Seguridad',
+                descripcion: 'Un firewall es un sistema de seguridad que monitorea y controla el tráfico de red entrante y saliente basándose en reglas de seguridad predeterminadas. Puede ser hardware, software o una combinación de ambos.',
+                funcion: 'Proteger redes y sistemas de accesos no autorizados, ataques maliciosos y amenazas cibernéticas, actuando como una barrera entre redes confiables y no confiables.'
+            },
+            {
+                termino: 'Firmware',
+                letra: 'F',
+                categoria: 'Hardware',
+                tecnologia: 'Electrónica',
+                descripcion: 'El firmware es un software programado en chips de memoria de solo lectura (ROM) que controla las funciones básicas de un dispositivo hardware. Actúa como intermediario entre el hardware y los sistemas operativos.',
+                funcion: 'Permitir la operación fundamental del hardware, gestionar la comunicación entre componentes y proporcionar una interfaz de bajo nivel para el software del sistema.'
+            },
+            {
+                termino: 'Frontend',
+                letra: 'F',
+                categoria: 'Software',
+                tecnologia: 'Desarrollo Web',
+                descripcion: 'El frontend es la parte de una aplicación con la que los usuarios interactúan directamente. Incluye la interfaz visual, el diseño y las interacciones que el usuario experimenta en el navegador o aplicación.',
+                funcion: 'Proveer una experiencia de usuario atractiva, funcional y responsiva, traduciendo las funcionalidades del backend en interfaces visuales interactivas y accesibles.'
+            },
+
+            // ===== LETRA G =====
+            {
+                termino: '5G',
+                letra: 'G',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes Móviles',
+                descripcion: 'El 5G es la quinta generación de tecnología de redes móviles. Ofrece velocidades de datos ultra rápidas, baja latencia, mayor capacidad de conexión y nuevas capacidades para aplicaciones innovadoras.',
+                funcion: 'Revolucionar la conectividad móvil con velocidades de hasta 20 Gbps, latencia de 1 ms, conexión masiva de dispositivos IoT y soporte para aplicaciones como vehículos autónomos y realidad virtual.'
+            },
+            {
+                termino: 'GPU (Unidad de Procesamiento Gráfico)',
+                letra: 'G',
+                categoria: 'Hardware',
+                tecnologia: 'Procesamiento',
+                descripcion: 'La GPU es un procesador especializado diseñado para acelerar el renderizado de gráficos y el procesamiento paralelo de datos. Originalmente para videojuegos, ahora se usa en IA y computación científica.',
+                funcion: 'Procesar y renderizar gráficos de alta calidad, acelerar cálculos matemáticos complejos en paralelo y potenciar aplicaciones de inteligencia artificial y aprendizaje profundo.'
+            },
+            {
+                termino: 'Git',
+                letra: 'G',
+                categoria: 'Software',
+                tecnologia: 'Control de Versiones',
+                descripcion: 'Git es un sistema de control de versiones distribuido que permite a los desarrolladores rastrear cambios en el código fuente, colaborar en proyectos y gestionar diferentes versiones de un software.',
+                funcion: 'Manejar y versionar el código fuente de manera eficiente, facilitar la colaboración entre equipos de desarrollo y proporcionar un historial completo de cambios y bifurcaciones.'
+            },
+            {
+                termino: 'Gigabit Ethernet',
+                letra: 'G',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'Gigabit Ethernet es un estándar de redes que proporciona velocidades de transmisión de datos de 1 Gbps (1,000 Mbps). Es una evolución del Ethernet tradicional para mayor rendimiento.',
+                funcion: 'Proveer conexiones de red de alta velocidad para empresas, centros de datos y hogares, soportando aplicaciones que requieren gran ancho de banda como streaming 4K y transferencia de archivos grandes.'
+            },
+
+            // ===== LETRA H =====
+            {
+                termino: 'HTTP/3',
+                letra: 'H',
+                categoria: 'Software',
+                tecnologia: 'Protocolos Web',
+                descripcion: 'HTTP/3 es la tercera versión del protocolo HTTP, que utiliza QUIC (Quick UDP Internet Connections) en lugar de TCP. Ofrece conexiones más rápidas y seguras con menor latencia.',
+                funcion: 'Mejorar la velocidad de carga de sitios web y aplicaciones, reducir la latencia en conexiones inestables y ofrecer mayor seguridad con cifrado integrado.'
+            },
+            {
+                termino: 'Hypervisor',
+                letra: 'H',
+                categoria: 'Software',
+                tecnologia: 'Virtualización',
+                descripcion: 'Un hypervisor es un software que crea y ejecuta máquinas virtuales (VMs). Permite que múltiples sistemas operativos compartan el mismo hardware físico de manera aislada y segura.',
+                funcion: 'Virtualizar recursos de hardware para ejecutar múltiples sistemas operativos en un solo servidor, optimizando el uso de recursos y facilitando la gestión de infraestructura.'
+            },
+            {
+                termino: 'Hadoop',
+                letra: 'H',
+                categoria: 'Software',
+                tecnologia: 'Big Data',
+                descripcion: 'Hadoop es un framework de código abierto para el procesamiento distribuido de grandes conjuntos de datos. Utiliza el modelo MapReduce para procesar datos en clusters de servidores.',
+                funcion: 'Almacenar y procesar grandes volúmenes de datos de manera escalable y tolerante a fallos, permitiendo análisis de datos masivos en entornos de big data.'
+            },
+            {
+                termino: 'High Availability',
+                letra: 'H',
+                categoria: 'Software',
+                tecnologia: 'Infraestructura',
+                descripcion: 'La alta disponibilidad es una característica de sistemas que aseguran un tiempo de actividad continuo y mínimo tiempo de inactividad. Utiliza redundancia y estrategias de failover.',
+                funcion: 'Garantizar la continuidad del servicio ante fallos de hardware, software o red, manteniendo la disponibilidad de aplicaciones críticas para el negocio.'
+            },
+
+            // ===== LETRA I =====
+            {
+                termino: 'IoT (Internet de las Cosas)',
+                letra: 'I',
+                categoria: 'Hardware',
+                tecnologia: 'Conectividad',
+                descripcion: 'IoT es una red de dispositivos físicos interconectados que recopilan y comparten datos a través de internet. Incluye desde electrodomésticos inteligentes hasta sensores industriales.',
+                funcion: 'Conectar y automatizar dispositivos del mundo físico, recolectando datos para optimizar procesos, mejorar la eficiencia energética y crear entornos inteligentes.'
+            },
+            {
+                termino: 'IA Generativa',
+                letra: 'I',
+                categoria: 'Software',
+                tecnologia: 'IA',
+                descripcion: 'La IA generativa es un tipo de inteligencia artificial que puede crear contenido original como texto, imágenes, música y video. Utiliza modelos como GPT, DALL-E y Stable Diffusion.',
+                funcion: 'Generar nuevo contenido creativo basado en patrones aprendidos, desde arte y música hasta código y textos, transformando industrias creativas y de contenido.'
+            },
+            {
+                termino: 'IPv6',
+                letra: 'I',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'IPv6 es la versión más reciente del Protocolo de Internet, diseñado para reemplazar a IPv4. Ofrece direcciones de 128 bits, proporcionando un espacio de direcciones prácticamente ilimitado.',
+                funcion: 'Proporcionar direcciones IP suficientes para todos los dispositivos actuales y futuros, mejorando la seguridad y eficiencia del enrutamiento en internet.'
+            },
+            {
+                termino: 'Infraestructura como Código',
+                letra: 'I',
+                categoria: 'Software',
+                tecnologia: 'DevOps',
+                descripcion: 'IaC es la práctica de gestionar y aprovisionar infraestructura de TI mediante archivos de código, en lugar de procesos manuales. Permite versionar y automatizar la infraestructura.',
+                funcion: 'Automatizar el aprovisionamiento y configuración de infraestructura, reduciendo errores humanos, mejorando la consistencia y facilitando el control de versiones.'
+            },
+
+            // ===== LETRA J =====
+            {
+                termino: 'JavaScript',
+                letra: 'J',
+                categoria: 'Software',
+                tecnologia: 'Lenguaje',
+                descripcion: 'JavaScript es un lenguaje de programación de alto nivel, interpretado y orientado a objetos. Es el lenguaje fundamental del desarrollo web, ejecutándose en el navegador del cliente.',
+                funcion: 'Crear interactividad y funcionalidades dinámicas en sitios web, permitiendo la manipulación del DOM, manejo de eventos y comunicación asíncrona con servidores.'
+            },
+            {
+                termino: 'JSON',
+                letra: 'J',
+                categoria: 'Software',
+                tecnologia: 'Formato de Datos',
+                descripcion: 'JSON es un formato de intercambio de datos ligero basado en texto. Es fácil de leer y escribir para humanos y fácil de parsear para máquinas, usado ampliamente en APIs.',
+                funcion: 'Transmitir datos estructurados entre aplicaciones y servicios web, siendo el formato preferido para APIs REST y configuraciones de aplicaciones.'
+            },
+            {
+                termino: 'Jupyter Notebook',
+                letra: 'J',
+                categoria: 'Software',
+                tecnologia: 'Data Science',
+                descripcion: 'Jupyter Notebook es un entorno interactivo de desarrollo que permite crear documentos que combinan código ejecutable, visualizaciones y texto narrativo. Muy usado en ciencia de datos.',
+                funcion: 'Facilitar la exploración de datos, prototipado rápido y colaboración en proyectos de ciencia de datos, con soporte para múltiples lenguajes de programación.'
+            },
+
+            // ===== LETRA K =====
+            {
+                termino: 'Kubernetes',
+                letra: 'K',
+                categoria: 'Software',
+                tecnologia: 'Orquestación',
+                descripcion: 'Kubernetes es un sistema de código abierto para la orquestación de contenedores. Automatiza el despliegue, escalado y gestión de aplicaciones contenerizadas en clusters.',
+                funcion: 'Gestionar y escalar automáticamente aplicaciones contenerizadas, proporcionando balanceo de carga, autorreparación y actualizaciones continuas sin tiempo de inactividad.'
+            },
+            {
+                termino: 'Kafka',
+                letra: 'K',
+                categoria: 'Software',
+                tecnologia: 'Streaming',
+                descripcion: 'Apache Kafka es una plataforma de streaming de eventos distribuida que publica, almacena y procesa flujos de datos en tiempo real. Es fundamental para arquitecturas orientadas a eventos.',
+                funcion: 'Procesar y transmitir grandes volúmenes de datos en tiempo real, permitiendo la construcción de pipelines de datos, análisis en streaming y sistemas de mensajería escalables.'
+            },
+            {
+                termino: 'Knowledge Graph',
+                letra: 'K',
+                categoria: 'Software',
+                tecnologia: 'IA',
+                descripcion: 'Un Knowledge Graph es una base de conocimiento que organiza información en forma de grafos, donde los nodos representan entidades y los edges representan relaciones entre ellas.',
+                funcion: 'Representar y consultar información compleja y sus relaciones, potenciando sistemas de búsqueda semántica, asistentes virtuales y razonamiento automatizado.'
+            },
+            {
+                termino: 'KVM (Kernel-based Virtual Machine)',
+                letra: 'K',
+                categoria: 'Software',
+                tecnologia: 'Virtualización',
+                descripcion: 'KVM es una tecnología de virtualización integrada en el kernel de Linux. Permite convertir Linux en un hypervisor, ejecutando múltiples máquinas virtuales con alto rendimiento.',
+                funcion: 'Crear y gestionar máquinas virtuales de manera eficiente en servidores Linux, proporcionando virtualización nativa con bajo overhead y soporte para hardware avanzado.'
+            },
+
+            // ===== LETRA L =====
+            {
+                termino: 'Low-Code',
+                letra: 'L',
+                categoria: 'Software',
+                tecnologia: 'Desarrollo',
+                descripcion: 'Low-Code es un enfoque de desarrollo de software que permite crear aplicaciones con mínima codificación, utilizando interfaces visuales y componentes preconstruidos. Democrátiza el desarrollo.',
+                funcion: 'Acelerar el desarrollo de aplicaciones empresariales, reduciendo la dependencia de desarrolladores expertos y permitiendo a usuarios de negocio crear soluciones.'
+            },
+            {
+                termino: 'LoRaWAN',
+                letra: 'L',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes IoT',
+                descripcion: 'LoRaWAN es un protocolo de red de área amplia de bajo consumo y largo alcance diseñado para aplicaciones IoT. Utiliza modulación LoRa para comunicaciones de baja potencia.',
+                funcion: 'Conectar dispositivos IoT en áreas extensas con bajo consumo energético, permitiendo aplicaciones como sensores agrícolas, ciudades inteligentes y seguimiento de activos.'
+            },
+            {
+                termino: 'Load Balancing',
+                letra: 'L',
+                categoria: 'Software',
+                tecnologia: 'Infraestructura',
+                descripcion: 'El balanceo de carga es la distribución equitativa de cargas de trabajo entre múltiples servidores. Mejora el rendimiento, disponibilidad y escalabilidad de aplicaciones.',
+                funcion: 'Optimizar el rendimiento de aplicaciones distribuyendo el tráfico entre servidores, evitando sobrecargas y asegurando la disponibilidad continua del servicio.'
+            },
+
+            // ===== LETRA M =====
+            {
+                termino: 'Machine Learning',
+                letra: 'M',
+                categoria: 'Software',
+                tecnologia: 'IA',
+                descripcion: 'Machine Learning es un método de análisis de datos que construye modelos matemáticos basados en datos de entrenamiento. Permite a los sistemas aprender y mejorar sin ser programados explícitamente.',
+                funcion: 'Permitir que los sistemas identifiquen patrones, hagan predicciones y tomen decisiones basadas en datos, mejorando continuamente con más información de entrenamiento.'
+            },
+            {
+                termino: 'MERN Stack',
+                letra: 'M',
+                categoria: 'Software',
+                tecnologia: 'Desarrollo',
+                descripcion: 'MERN es un stack tecnológico para desarrollo web que utiliza MongoDB (base de datos), Express.js (backend), React.js (frontend) y Node.js (entorno de ejecución). Todo en JavaScript.',
+                funcion: 'Desarrollar aplicaciones web completas y modernas con JavaScript en todas las capas, permitiendo una curva de aprendizaje uniforme y alta productividad.'
+            },
+            {
+                termino: 'Microservicios',
+                letra: 'M',
+                categoria: 'Software',
+                tecnologia: 'Arquitectura',
+                descripcion: 'Los microservicios son una arquitectura donde las aplicaciones se estructuran como colecciones de servicios pequeños, independientes y autónomos. Cada servicio se enfoca en una capacidad específica.',
+                funcion: 'Mejorar la escalabilidad, mantenibilidad y resiliencia de aplicaciones complejas, permitiendo a los equipos desarrollar, desplegar y escalar servicios de manera independiente.'
+            },
+            {
+                termino: 'MIMO (Múltiple Entrada Múltiple Salida)',
+                letra: 'M',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'MIMO es una tecnología de comunicación inalámbrica que utiliza múltiples antenas en el transmisor y receptor para mejorar la calidad y velocidad de la comunicación.',
+                funcion: 'Aumentar la velocidad y calidad de las conexiones inalámbricas, mejorando la capacidad de datos y la cobertura en sistemas como Wi-Fi y redes móviles.'
+            },
+
+            // ===== LETRA N =====
+            {
+                termino: 'Node.js',
+                letra: 'N',
+                categoria: 'Software',
+                tecnologia: 'Backend',
+                descripcion: 'Node.js es un entorno de ejecución de JavaScript del lado del servidor que permite ejecutar código JavaScript fuera del navegador. Utiliza el motor V8 de Chrome y un modelo asíncrono.',
+                funcion: 'Desarrollar aplicaciones backend escalables y de alto rendimiento, especialmente adecuadas para aplicaciones en tiempo real y APIs con alta concurrencia.'
+            },
+            {
+                termino: 'Nube Híbrida',
+                letra: 'N',
+                categoria: 'Hardware',
+                tecnologia: 'Cloud',
+                descripcion: 'La nube híbrida es un entorno de computación que combina nubes públicas y privadas, permitiendo compartir datos y aplicaciones entre ellas. Ofrece flexibilidad y control.',
+                funcion: 'Optimizar costos y seguridad al mantener datos sensibles en nubes privadas mientras se aprovecha la escalabilidad de nubes públicas para cargas de trabajo variables.'
+            },
+            {
+                termino: 'NFV (Virtualización de Funciones de Red)',
+                letra: 'N',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'NFV es un enfoque que virtualiza funciones de red tradicionales (firewalls, routers, etc.) para que se ejecuten en hardware estándar en lugar de dispositivos especializados.',
+                funcion: 'Flexibilizar y optimizar la infraestructura de redes, reduciendo costos operativos y mejorando la escalabilidad y agilidad de los servicios de telecomunicaciones.'
+            },
+            {
+                termino: 'NoSQL',
+                letra: 'N',
+                categoria: 'Software',
+                tecnologia: 'Bases de Datos',
+                descripcion: 'NoSQL son bases de datos no relacionales diseñadas para almacenar datos no estructurados o semiestructurados. Incluyen tipos como documentos, grafos, clave-valor y columnas.',
+                funcion: 'Almacenar y consultar datos de manera flexible y escalable, especialmente adecuados para big data, aplicaciones en tiempo real y datos con esquemas variables.'
+            },
+
+            // ===== LETRA O =====
+            {
+                termino: 'ORM (Object-Relational Mapping)',
+                letra: 'O',
+                categoria: 'Software',
+                tecnologia: 'Bases de Datos',
+                descripcion: 'ORM es una técnica de programación que mapea objetos de código a tablas de bases de datos relacionales. Permite interactuar con la base de datos usando código orientado a objetos.',
+                funcion: 'Simplificar la interacción con bases de datos desde aplicaciones, reduciendo código boilerplate y permitiendo una abstracción del SQL subyacente.'
+            },
+            {
+                termino: 'Open Source',
+                letra: 'O',
+                categoria: 'Software',
+                tecnologia: 'Desarrollo',
+                descripcion: 'Open Source se refiere al software cuyo código fuente está disponible para su uso, modificación y distribución. Promueve la colaboración y transparencia en el desarrollo.',
+                funcion: 'Fomentar la colaboración global en desarrollo de software, permitiendo la innovación compartida y reduciendo costos de licenciamiento.'
+            },
+            {
+                termino: 'Orquestación de Contenedores',
+                letra: 'O',
+                categoria: 'Software',
+                tecnologia: 'DevOps',
+                descripcion: 'La orquestación de contenedores es la gestión automatizada de contenedores a gran escala, incluyendo despliegue, escalado, actualización y monitoreo de aplicaciones contenerizadas.',
+                funcion: 'Optimizar despliegues y escalado de aplicaciones contenerizadas, gestionando automáticamente el ciclo de vida, balanceo de carga y recuperación de fallos.'
+            },
+            {
+                termino: 'Overlay Network',
+                letra: 'O',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'Una overlay network es una red virtual construida sobre otra red existente (underlay). Añade capas de virtualización y aislamiento para aplicaciones específicas.',
+                funcion: 'Crear redes aisladas y virtualizadas sobre infraestructura física, permitiendo segmentación, seguridad y políticas de red personalizadas.'
+            },
+
+            // ===== LETRA P =====
+            {
+                termino: 'Python',
+                letra: 'P',
+                categoria: 'Software',
+                tecnologia: 'Lenguaje',
+                descripcion: 'Python es un lenguaje de programación de alto nivel, interpretado y de propósito general. Destaca por su sintaxis clara y legible, y su amplio ecosistema de bibliotecas.',
+                funcion: 'Desarrollar aplicaciones en ciencia de datos, inteligencia artificial, automatización, desarrollo web y sistemas, con una curva de aprendizaje suave y alta productividad.'
+            },
+            {
+                termino: 'Procesamiento de Lenguaje Natural',
+                letra: 'P',
+                categoria: 'Software',
+                tecnologia: 'IA',
+                descripcion: 'PLN es un área de la IA que estudia la interacción entre las computadoras y el lenguaje humano. Permite a las máquinas entender, interpretar y generar texto y habla.',
+                funcion: 'Permitir a sistemas entender y generar lenguaje humano, habilitando aplicaciones como asistentes virtuales, traducción automática y análisis de sentimientos.'
+            },
+            {
+                termino: 'Protocolo HTTPS',
+                letra: 'P',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Seguridad',
+                descripcion: 'HTTPS es una versión segura del protocolo HTTP que utiliza cifrado SSL/TLS para proteger la comunicación entre el navegador y el servidor web. Es fundamental para la seguridad web.',
+                funcion: 'Proteger la comunicación en internet mediante cifrado, autenticación del servidor e integridad de datos, previniendo ataques de intermediarios y espionaje.'
+            },
+            {
+                termino: 'Progressive Web App (PWA)',
+                letra: 'P',
+                categoria: 'Software',
+                tecnologia: 'Desarrollo Web',
+                descripcion: 'Las PWA son aplicaciones web que ofrecen una experiencia similar a las aplicaciones nativas. Pueden funcionar sin conexión, enviar notificaciones push y ser instaladas en el dispositivo.',
+                funcion: 'Combinar lo mejor de la web y las apps nativas, ofreciendo experiencias rápidas, confiables y atractivas con bajos costos de desarrollo y distribución.'
+            },
+
+            // ===== LETRA Q =====
+            {
+                termino: 'Quantum Computing',
+                letra: 'Q',
+                categoria: 'Hardware',
+                tecnologia: 'Computación',
+                descripcion: 'La computación cuántica utiliza qubits que pueden existir en múltiples estados gracias a la superposición y el entrelazamiento cuántico. Ofrece un poder de cómputo revolucionario.',
+                funcion: 'Resolver problemas computacionales exponencialmente complejos como simulación molecular, optimización combinatoria y criptoanálisis, imposibles para computadoras clásicas.'
+            },
+            {
+                termino: 'Quick Response (QR)',
+                letra: 'Q',
+                categoria: 'Software',
+                tecnologia: 'Códigos',
+                descripcion: 'El código QR es un código de barras bidimensional que almacena información en forma de patrones de puntos. Puede contener texto, URLs, contactos y más.',
+                funcion: 'Almacenar y transmitir información de forma rápida y eficiente, permitiendo escaneo con dispositivos móviles para acceder a contenido digital.'
+            },
+            {
+                termino: 'Quota Management',
+                letra: 'Q',
+                categoria: 'Software',
+                tecnologia: 'Gestión',
+                descripcion: 'La gestión de cuotas es un sistema que controla y limita el uso de recursos en sistemas informáticos, como almacenamiento, ancho de banda o procesamiento.',
+                funcion: 'Controlar y optimizar el uso de recursos en sistemas, evitando sobrecargas y asegurando una distribución equitativa de los recursos disponibles.'
+            },
+
+            // ===== LETRA R =====
+            {
+                termino: 'React.js',
+                letra: 'R',
+                categoria: 'Software',
+                tecnologia: 'Frontend',
+                descripcion: 'React es una biblioteca JavaScript de código abierto para construir interfaces de usuario. Utiliza un enfoque declarativo y basado en componentes para crear UIs interactivas.',
+                funcion: 'Crear aplicaciones web y móviles eficientes y reactivas, con actualizaciones del DOM optimizadas mediante el Virtual DOM y reutilización de componentes.'
+            },
+            {
+                termino: 'Realidad Aumentada',
+                letra: 'R',
+                categoria: 'Hardware',
+                tecnologia: 'Realidad Mixta',
+                descripcion: 'La Realidad Aumentada superpone elementos digitales (imágenes, videos, texto) en el mundo real en tiempo real. Mezcla el entorno físico con contenido virtual.',
+                funcion: 'Mejorar la percepción del mundo real con información digital contextual, aplicada en navegación, educación, entretenimiento y entrenamiento industrial.'
+            },
+            {
+                termino: 'REST API',
+                letra: 'R',
+                categoria: 'Software',
+                tecnologia: 'Arquitectura',
+                descripcion: 'REST API es un estilo arquitectónico para diseñar servicios web que utilizan HTTP como protocolo. Se basa en recursos identificados por URLs y operaciones estándar (GET, POST, PUT, DELETE).',
+                funcion: 'Facilitar la comunicación entre sistemas mediante HTTP, proporcionando interfaces estandarizadas, escalables y fáciles de entender para integraciones.'
+            },
+            {
+                termino: 'Router',
+                letra: 'R',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'Un router es un dispositivo de red que dirige el tráfico de datos entre diferentes redes. Determina la mejor ruta para los paquetes de datos basándose en direcciones IP.',
+                funcion: 'Conectar redes y gestionar el enrutamiento de paquetes, permitiendo la comunicación entre dispositivos en diferentes redes y el acceso a internet.'
+            },
+
+            // ===== LETRA S =====
+            {
+                termino: 'Serverless',
+                letra: 'S',
+                categoria: 'Software',
+                tecnologia: 'Cloud',
+                descripcion: 'Serverless es un modelo de computación en la nube donde el proveedor gestiona la infraestructura. Los desarrolladores ejecutan código sin preocuparse de servidores, pagando solo por el uso.',
+                funcion: 'Ejecutar código en respuesta a eventos sin gestionar servidores, con escalado automático y pago por uso, ideal para aplicaciones con tráfico variable.'
+            },
+            {
+                termino: 'SD-WAN',
+                letra: 'S',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'SD-WAN es una red de área amplia definida por software que optimiza el tráfico de red entre ubicaciones de una organización. Aplica políticas de enrutamiento inteligentes.',
+                funcion: 'Mejorar el rendimiento de redes empresariales, reducir costos de conectividad y proporcionar visibilidad y control centralizado sobre el tráfico de red.'
+            },
+            {
+                termino: 'SASS (CSS Preprocesador)',
+                letra: 'S',
+                categoria: 'Software',
+                tecnologia: 'Desarrollo',
+                descripcion: 'SASS es un preprocesador CSS que extiende el CSS con características como variables, anidamiento, mixins y herencia. Facilita la escritura y mantenimiento de estilos CSS.',
+                funcion: 'Simplificar y potenciar el desarrollo de CSS, permitiendo código más organizado, reutilizable y fácil de mantener en proyectos web.'
+            },
+            {
+                termino: 'SSL (Secure Sockets Layer)',
+                letra: 'S',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Seguridad',
+                descripcion: 'SSL es un protocolo criptográfico que establece conexiones seguras entre clientes y servidores en internet. Fue el predecesor de TLS y sigue siendo de uso común.',
+                funcion: 'Cifrar datos transmitidos entre cliente y servidor, garantizando la confidencialidad e integridad de la información en transacciones web.'
+            },
+
+            // ===== LETRA T =====
+            {
+                termino: 'TypeScript',
+                letra: 'T',
+                categoria: 'Software',
+                tecnologia: 'Lenguaje',
+                descripcion: 'TypeScript es un superconjunto de JavaScript que añade tipado estático y otras características. Compila a JavaScript y mejora el desarrollo en proyectos grandes.',
+                funcion: 'Mejorar la calidad y mantenibilidad del código JavaScript, proporcionando detección temprana de errores y mejor soporte para IDEs en proyectos de gran escala.'
+            },
+            {
+                termino: 'TLS (Transport Layer Security)',
+                letra: 'T',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Seguridad',
+                descripcion: 'TLS es el sucesor de SSL, un protocolo criptográfico para asegurar comunicaciones en internet. Proporciona confidencialidad, autenticación e integridad de datos.',
+                funcion: 'Cifrar y asegurar las comunicaciones entre aplicaciones y servidores, siendo la base de HTTPS y protegiendo datos en tránsito.'
+            },
+            {
+                termino: 'TensorFlow',
+                letra: 'T',
+                categoria: 'Software',
+                tecnologia: 'Machine Learning',
+                descripcion: 'TensorFlow es un framework de código abierto para aprendizaje automático y redes neuronales. Desarrollado por Google, permite construir y entrenar modelos de IA.',
+                funcion: 'Desarrollar, entrenar y desplegar modelos de aprendizaje automático a escala, desde investigación hasta producción, con soporte para deep learning.'
+            },
+            {
+                termino: 'TCP/IP',
+                letra: 'T',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'TCP/IP es el conjunto de protocolos de comunicación que forman la base de internet. TCP garantiza la entrega confiable de datos, mientras que IP enruta paquetes.',
+                funcion: 'Permitir la transmisión de datos en internet y redes IP, proporcionando un modelo de comunicación estándar para todo tipo de dispositivos.'
+            },
+
+            // ===== LETRA U =====
+            {
+                termino: 'UX/UI Design',
+                letra: 'U',
+                categoria: 'Software',
+                tecnologia: 'Diseño',
+                descripcion: 'UX (Experiencia de Usuario) y UI (Interfaz de Usuario) son disciplinas de diseño que se enfocan en la interacción de los usuarios con productos digitales. UX es la experiencia general y UI la apariencia.',
+                funcion: 'Crear interfaces intuitivas, atractivas y funcionales que proporcionen experiencias positivas a los usuarios, aumentando la satisfacción y usabilidad de productos digitales.'
+            },
+            {
+                termino: 'Unity',
+                letra: 'U',
+                categoria: 'Software',
+                tecnologia: 'Desarrollo',
+                descripcion: 'Unity es un motor de videojuegos multiplataforma que permite desarrollar juegos y aplicaciones 2D y 3D. Ofrece un entorno completo con editor visual y herramientas integradas.',
+                funcion: 'Desarrollar juegos, simulaciones y aplicaciones interactivas para múltiples plataformas (PC, móvil, consolas, web) con un flujo de trabajo eficiente.'
+            },
+            {
+                termino: 'Unified Communications',
+                letra: 'U',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Comunicación',
+                descripcion: 'Las comunicaciones unificadas integran múltiples herramientas de comunicación empresarial como voz, video, mensajería, correo y colaboración en una única plataforma.',
+                funcion: 'Unificar y simplificar las comunicaciones corporativas, mejorando la productividad y colaboración con una experiencia consistente en todos los canales.'
+            },
+            {
+                termino: 'UML (Lenguaje Unificado de Modelado)',
+                letra: 'U',
+                categoria: 'Software',
+                tecnologia: 'Diseño',
+                descripcion: 'UML es un lenguaje estándar para visualizar, especificar y documentar sistemas de software. Proporciona diagramas para representar arquitectura y diseño.',
+                funcion: 'Visualizar y documentar arquitecturas de software, facilitando la comunicación entre equipos y el diseño de sistemas complejos.'
+            },
+
+            // ===== LETRA V =====
+            {
+                termino: 'Virtual Reality',
+                letra: 'V',
+                categoria: 'Hardware',
+                tecnologia: 'Realidad Virtual',
+                descripcion: 'La Realidad Virtual es una tecnología que sumerge al usuario en entornos digitales tridimensionales generados por computadora, usando headsets y dispositivos de seguimiento.',
+                funcion: 'Crear experiencias inmersivas para entretenimiento, entrenamiento, educación y simulaciones, transportando a los usuarios a entornos virtuales interactivos.'
+            },
+            {
+                termino: 'Vue.js',
+                letra: 'V',
+                categoria: 'Software',
+                tecnologia: 'Frontend',
+                descripcion: 'Vue.js es un framework progresivo para construir interfaces de usuario. Se enfoca en la capa de vista y es fácil de integrar con otros proyectos existentes.',
+                funcion: 'Construir aplicaciones web interactivas y modernas con una curva de aprendizaje suave, ofreciendo reactividad, componentes reutilizables y rendimiento.'
+            },
+            {
+                termino: 'VPN (Virtual Private Network)',
+                letra: 'V',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Seguridad',
+                descripcion: 'Una VPN es una red privada que se extiende sobre una red pública (internet), creando un túnel cifrado para transmitir datos de manera segura y anónima.',
+                funcion: 'Proveer conexiones seguras y privadas en internet, protegiendo la identidad y datos de los usuarios, especialmente en redes públicas o para acceso remoto.'
+            },
+            {
+                termino: 'VLAN (Red de Área Local Virtual)',
+                letra: 'V',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'Una VLAN es una red local virtual que segmenta lógicamente una red física. Permite agrupar dispositivos por función o departamento independientemente de su ubicación física.',
+                funcion: 'Aislar y organizar el tráfico en redes corporativas, mejorando la seguridad, rendimiento y gestión de la infraestructura de red.'
+            },
+
+            // ===== LETRA W =====
+            {
+                termino: 'WebAssembly',
+                letra: 'W',
+                categoria: 'Software',
+                tecnologia: 'Desarrollo',
+                descripcion: 'WebAssembly es un formato binario de código de bajo nivel que permite ejecutar aplicaciones de alto rendimiento en navegadores web. Es compilado desde lenguajes como C, C++ y Rust.',
+                funcion: 'Ejecutar aplicaciones complejas y de alto rendimiento en navegadores web, abriendo nuevas posibilidades para juegos, aplicaciones y procesamiento en el cliente.'
+            },
+            {
+                termino: 'Wi-Fi 6',
+                letra: 'W',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'Wi-Fi 6 (IEEE 802.11ax) es la sexta generación de Wi-Fi que ofrece mayor velocidad, eficiencia y capacidad para múltiples dispositivos. Mejora el rendimiento en entornos densos.',
+                funcion: 'Proveer mayor velocidad, capacidad y eficiencia en redes inalámbricas, especialmente en entornos con muchos dispositivos como oficinas, centros comerciales y hogares inteligentes.'
+            },
+            {
+                termino: 'Web3',
+                letra: 'W',
+                categoria: 'Software',
+                tecnologia: 'Tecnologías Web',
+                descripcion: 'Web3 es una visión de una web descentralizada basada en blockchain y criptografía. Busca devolver el control de datos y contenido a los usuarios, eliminando intermediarios.',
+                funcion: 'Crear aplicaciones descentralizadas (dApps) donde los usuarios tienen propiedad de sus datos y participan en la gobernanza, con transparencia y seguridad.'
+            },
+            {
+                termino: 'WAN (Red de Área Extensa)',
+                letra: 'W',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'Una WAN es una red que cubre un área geográfica extensa, como un país o continente. Conecta múltiples redes LAN a través de enlaces de telecomunicaciones.',
+                funcion: 'Conectar redes locales a larga distancia, permitiendo la comunicación entre oficinas distantes y el acceso a recursos centralizados.'
+            },
+
+            // ===== LETRA X =====
+            {
+                termino: 'XaaS (Anything as a Service)',
+                letra: 'X',
+                categoria: 'Software',
+                tecnologia: 'Cloud',
+                descripcion: 'XaaS es un modelo donde cualquier servicio puede ser entregado a través de la nube, incluyendo IaaS, PaaS, SaaS y más. Ofrece flexibilidad y escalabilidad bajo demanda.',
+                funcion: 'Ofrecer servicios tecnológicos completos en la nube, permitiendo a las empresas acceder a recursos y aplicaciones sin inversión en infraestructura física.'
+            },
+            {
+                termino: 'XML (Extensible Markup Language)',
+                letra: 'X',
+                categoria: 'Software',
+                tecnologia: 'Lenguaje',
+                descripcion: 'XML es un lenguaje de marcado extensible que define reglas para codificar documentos en un formato legible tanto por humanos como por máquinas. Es fundamental para el intercambio de datos.',
+                funcion: 'Intercambiar datos estructurados entre sistemas, siendo ampliamente utilizado en APIs, archivos de configuración y documentos web.'
+            },
+            {
+                termino: 'XDP (eXpress Data Path)',
+                letra: 'X',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'Redes',
+                descripcion: 'XDP es un framework de procesamiento de paquetes de alto rendimiento que permite ejecutar código en el kernel de Linux para manipular paquetes de red a alta velocidad.',
+                funcion: 'Optimizar el procesamiento de tráfico de red, permitiendo aplicaciones como DDoS protection, load balancing y filtrado de paquetes con bajo overhead.'
+            },
+
+            // ===== LETRA Y =====
+            {
+                termino: 'YAML',
+                letra: 'Y',
+                categoria: 'Software',
+                tecnologia: 'Formato',
+                descripcion: 'YAML es un formato de serialización de datos legible por humanos, utilizado comúnmente para archivos de configuración. Es más intuitivo que JSON o XML para configuraciones.',
+                funcion: 'Configurar aplicaciones y definir estructuras de datos de manera legible, ampliamente usado en DevOps para archivos de configuración y CI/CD.'
+            },
+            {
+                termino: 'YARN',
+                letra: 'Y',
+                categoria: 'Software',
+                tecnologia: 'Big Data',
+                descripcion: 'YARN es un gestor de recursos para Hadoop que administra y programa tareas en clusters de big data. Separa el procesamiento de datos del almacenamiento.',
+                funcion: 'Gestionar recursos y programar tareas en clusters de big data, mejorando la eficiencia y flexibilidad del procesamiento distribuido.'
+            },
+            {
+                termino: 'YC (Y Combinator)',
+                letra: 'Y',
+                categoria: 'Software',
+                tecnologia: 'Startups',
+                descripcion: 'Y Combinator es una de las aceleradoras de startups más reconocidas del mundo. Proporciona financiamiento, mentoría y recursos a startups tecnológicas.',
+                funcion: 'Impulsar y financiar proyectos tecnológicos emergentes, ayudando a startups a desarrollar sus productos y conseguir inversión.'
+            },
+
+            // ===== LETRA Z =====
+            {
+                termino: 'Zero Trust',
+                letra: 'Z',
+                categoria: 'Software',
+                tecnologia: 'Seguridad',
+                descripcion: 'Zero Trust es un modelo de seguridad que asume que ninguna entidad, interna o externa, es confiable por defecto. Requiere verificación continua de cada acceso y solicitud.',
+                funcion: 'Proteger sistemas mediante verificación continua, autenticación multifactor y mínimo privilegio, eliminando la confianza implícita en redes y usuarios.'
+            },
+            {
+                termino: 'Zabbix',
+                letra: 'Z',
+                categoria: 'Software',
+                tecnologia: 'Monitorización',
+                descripcion: 'Zabbix es un sistema de monitorización de código abierto que supervisa servidores, redes y aplicaciones. Ofrece métricas, alertas y visualización en tiempo real.',
+                funcion: 'Supervisar y monitorear infraestructuras de TI en tiempo real, proporcionando alertas tempranas y métricas para la gestión proactiva de sistemas.'
+            },
+            {
+                termino: 'Zigbee',
+                letra: 'Z',
+                categoria: 'Telecomunicaciones',
+                tecnologia: 'IoT',
+                descripcion: 'Zigbee es un protocolo de comunicación inalámbrica diseñado para IoT, con bajo consumo de energía y redes de malla. Es utilizado en automatización del hogar y edificios.',
+                funcion: 'Conectar dispositivos inteligentes en hogares y edificios, permitiendo comunicaciones de baja potencia y largo alcance para sensores y actuadores IoT.'
+            }
+        ];
+
+        // ============================================================
+        // APLICACIÓN VUE.JS
+        // ============================================================
+
+        new Vue({
+            el: '#app',
+            data: {
+                terminos: terminosData,
+                busqueda: '',
+                letraActiva: 'todas'
+            },
+            computed: {
+                letras() {
+                    const letrasSet = new Set();
+                    this.terminos.forEach(t => letrasSet.add(t.letra));
+                    return Array.from(letrasSet).sort();
+                },
+                terminosFiltrados() {
+                    let resultado = this.terminos;
+
+                    if (this.letraActiva !== 'todas') {
+                        resultado = resultado.filter(t => t.letra === this.letraActiva);
+                    }
+
+                    if (this.busqueda.trim() !== '') {
+                        const busquedaLower = this.busqueda.toLowerCase().trim();
+                        resultado = resultado.filter(t =>
+                            t.termino.toLowerCase().includes(busquedaLower) ||
+                            t.descripcion.toLowerCase().includes(busquedaLower) ||
+                            t.categoria.toLowerCase().includes(busquedaLower) ||
+                            t.tecnologia.toLowerCase().includes(busquedaLower) ||
+                            t.funcion.toLowerCase().includes(busquedaLower)
+                        );
+                    }
+
+                    return resultado;
+                },
+                terminosAgrupados() {
+                    const filtrados = this.terminosFiltrados;
+                    const grupos = {};
+                    
+                    filtrados.forEach(termino => {
+                        if (!grupos[termino.letra]) {
+                            grupos[termino.letra] = [];
+                        }
+                        grupos[termino.letra].push(termino);
+                    });
+
+                    return Object.keys(grupos)
+                        .sort()
+                        .map(letra => ({
+                            letra: letra,
+                            terminos: grupos[letra]
+                        }));
+                },
+                totalTerminosMostrados() {
+                    return this.terminosFiltrados.length;
+                }
+            },
+            methods: {
+                cambiarLetra() {},
+                actualizarBusqueda() {}
+            }
+        });
+    </script>
+
+</body>
+</html>
